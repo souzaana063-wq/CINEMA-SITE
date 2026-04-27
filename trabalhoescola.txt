@@ -1,0 +1,162 @@
+cinema-site/
+│
+├── index.html
+├── filmes.html
+├── estilo.css
+├── script.js
+└── assets/
+    └── imagens/
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Hub</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header>
+    <h1>🎬 Cinema Hub</h1>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="filmes.html">Filmes</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <h2>Bem-vindo ao melhor site de cinema</h2>
+    <p>Descubra os filmes mais populares</p>
+</section>
+
+<section class="destaques">
+    <h2>🔥 Destaques</h2>
+    <div class="grid" id="destaques"></div>
+</section>
+
+<footer>
+    <p>© 2026 Cinema Hub</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmes</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header>
+    <h1>🎬 Filmes</h1>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="filmes.html">Filmes</a>
+    </nav>
+</header>
+
+<section>
+    <h2>Lista de Filmes</h2>
+    <div class="grid" id="listaFilmes"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+}
+
+header {
+    background: #000;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: #fff;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.banner {
+    text-align: center;
+    padding: 60px;
+    background: linear-gradient(to right, #000, #333);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #222;
+    padding: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #000;
+}
+const filmes = [
+    {
+        titulo: "Interestelar",
+        imagem: "https://via.placeholder.com/300x400",
+        descricao: "Uma jornada pelo espaço e tempo."
+    },
+    {
+        titulo: "Batman",
+        imagem: "https://via.placeholder.com/300x400",
+        descricao: "O cavaleiro das trevas em ação."
+    },
+    {
+        titulo: "Vingadores",
+        imagem: "https://via.placeholder.com/300x400",
+        descricao: "Heróis salvando o mundo."
+    }
+];
+
+function criarCard(filme) {
+    return `
+        <div class="card">
+            <img src="${filme.imagem}">
+            <h3>${filme.titulo}</h3>
+            <p>${filme.descricao}</p>
+        </div>
+    `;
+}
+
+const destaques = document.getElementById("destaques");
+const lista = document.getElementById("listaFilmes");
+
+if (destaques) {
+    destaques.innerHTML = filmes.slice(0, 2).map(criarCard).join("");
+}
+
+if (lista) {
+    lista.innerHTML = filmes.map(criarCard).join("");
+}
